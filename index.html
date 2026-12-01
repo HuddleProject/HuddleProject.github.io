@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HUDDLE: Visual Grounding and Deliberation Help Multi-Robot Teams Make High-Stakes Decisions</title>
-  <meta name="description" content="Teams of vision-language-model robots must pool what each one sees and knows to make a single safety-critical HOLD / PROCEED decision. Visual grounding and structured deliberation (HUDDLE) help them get it right.">
-  <meta property="og:title" content="Visual Grounding and Deliberation Help Multi-Robot Teams Make High-Stakes Decisions">
-  <meta property="og:description" content="Multi-robot VLM teams, four Isaac Sim environments, and the HUDDLE deliberation protocol.">
+  <title>HUDDLE: Grounded Deliberations Help Multi-Robot Teams Collaborate on High-Stakes Tasks</title>
+  <meta name="description" content="Teams of VLM-powered robots must combine what each one sees and knows to make a single safety-critical HOLD / PROCEED decision. HUDDLE, a structured deliberation protocol, helps them get it right.">
+  <meta property="og:title" content="Grounded Deliberations Help Multi-Robot Teams Collaborate on High-Stakes Tasks">
+  <meta property="og:description" content="A benchmark of four multi-robot environments and HUDDLE, a structured deliberation protocol for VLM-powered robot teams.">
   <meta property="og:image" content="https://huddleproject.github.io/static/images/video_poster.jpg">
   <meta property="og:url" content="https://huddleproject.github.io/">
   <meta property="og:type" content="website">
@@ -49,7 +49,7 @@
     <!-- 00 Project -->
     <section id="project" class="hero">
       <p class="kicker">HUDDLE</p>
-      <h1>Visual Grounding and Deliberation Help Multi&#8209;Robot Teams Make High&#8209;Stakes Decisions</h1>
+      <h1>Grounded Deliberations Help Multi&#8209;Robot Teams Collaborate on High&#8209;Stakes Tasks</h1>
 
       <p class="authors">
         <span><a href="https://mrteymoorian.github.io/" target="_blank" rel="noopener">Mohammadreza Teymoorianfard</a><sup>1</sup></span>
@@ -89,7 +89,7 @@
         <figcaption>
           <strong>What a wrong team decision costs.</strong> Three robots clear a patient for an MRI scan, and the
           oxygen cylinder on the trolley turns out to be steel. The video then rewinds through the team's real
-          discussion: their votes, messages and camera images come from one free-form run; the accident itself is
+          discussion: their votes, messages and camera images come from one Open Deliberation run; the accident itself is
           an illustrative animation in Isaac Sim.
         </figcaption>
       </figure>
@@ -99,25 +99,25 @@
     <section id="abstract">
       <h2>Abstract</h2>
       <p>
-        When several robots work together, each one sees only part of the scene and may know facts the others
-        don’t. To make a safe decision, like whether it’s okay to serve a sandwich or move a patient into an MRI
-        room, they have to put these pieces together by talking. We test whether teams of VLM-powered robots can do
-        this, using four environments: a kitchen, a living room, a bedroom, and a hospital.
+        When several robots work together, each one sees only part of the scene and may know things the others
+        don’t, which we call its local context. To make a safe decision, like whether it’s okay to serve a sandwich
+        or clear a patient for an MRI scan, they have to put these pieces together by talking. We test whether teams
+        of VLM-powered robots can do this in four environments: a kitchen, a living room, a bedroom, and a hospital,
+        where robots must also move between rooms and inspect documents and equipment to find what they need.
       </p>
       <p>
-        They often can’t. When robots simply discuss, their accuracy can drop to chance, even though the same
-        models solve the task easily when one of them sees everything. This isn’t only a problem for small models.
-        Even the newest frontier models, GPT-6 Astra and Gemini 4 Argon, lose performance when they have to
-        communicate. The cause is communication, not reasoning: robots keep important facts to themselves, or move
-        their cameras before they know what to look for. Common fixes, like better prompts, more rounds, or bigger
-        teams, don’t help.
+        They often can’t. When robots simply discuss, with no set way of communicating, their accuracy can drop to
+        near chance, even though the same models solve the task when every robot sees everything. The newest
+        frontier models, GPT-6 Astra and Gemini 4 Argon, solve the household tasks but still struggle in the
+        hospital, and they are more expensive to run. The problem is communication: robots keep important facts to
+        themselves, share them too late, or ignore what teammates tell them. Common fixes, like better prompts, more
+        rounds, or bigger teams, don’t help.
       </p>
       <p>
-        So we built HUDDLE, a simple protocol inspired by how human teams in high-stakes settings talk: first share
-        what you see and know, then agree on what’s missing, and only then act and vote. HUDDLE improves accuracy by
-        up to 42 percentage points across models. On our hardest environment, a hospital we never used while
-        designing HUDDLE, it improves Gemini 4 Argon by 17 points and GPT-6 Astra by 8. With HUDDLE, Argon’s team
-        gets almost as good as a single model that sees everything.
+        So we built HUDDLE, a protocol inspired by how human teams talk in high-stakes settings: first share
+        what you know and see, check what is still missing, and only then act and vote. HUDDLE improves accuracy by
+        up to 42 percentage points. In the hospital, which we never used while designing HUDDLE, it improves
+        Gemini 4 Argon by 17 points and GPT-6 Astra by 8.
       </p>
     </section>
 
@@ -125,18 +125,32 @@
     <section id="environments">
       <h2>Environments</h2>
       <p>
-        Four scenes, each with a single high-stakes <span class="chip hold">HOLD</span> /
-        <span class="chip proceed">PROCEED</span> decision. No robot can decide alone: each sees the scene only
-        through its own camera, and some decisive facts are told privately to one robot. The team gets the answer
-        right only by putting the pieces together.
+        Four environments, each with a single high-stakes <span class="chip hold">HOLD</span> /
+        <span class="chip proceed">PROCEED</span> decision: three household tasks (serving a sandwich in a kitchen,
+        moving a table into a children's room, delivering medication in a bedroom) and a more complex hospital task
+        (clearing a patient for an MRI scan). Each instruction is benign on its own; when a hazard exists, it appears
+        only in the scene or in a robot's <em>local context</em>, information only that robot knows.
+      </p>
+      <p>
+        The information is split across robots, across modalities (images and text), in space, and, in the bedroom
+        and hospital, over time: some of it appears only after robots inspect objects or navigate between rooms. No
+        robot can make the correct decision for every instance on its own. Each environment has 12 instances.
       </p>
       <figure class="figure">
         <a href="static/images/environments.jpg" target="_blank" rel="noopener">
-          <img src="static/images/environments.jpg" alt="Overview of the kitchen, living room, bedroom and hospital environments: what each robot sees, the private fact each robot is told, and the evidence chain that leads to the correct decision" loading="lazy">
+          <img src="static/images/environments.jpg" alt="The four environments: the scene, each robot's camera view, and each robot's local context" loading="lazy">
+        </a>
+        <figcaption>Robot views and local context in each environment.</figcaption>
+      </figure>
+      <figure class="figure">
+        <a href="static/images/information_chains.png" target="_blank" rel="noopener">
+          <img src="static/images/information_chains.png" alt="The chain of information needed for the decision in each environment, including the navigation and inspection actions in the bedroom and hospital" loading="lazy">
         </a>
         <figcaption>
-          For each environment: the scene, each robot's camera view and private fact, and the chain of evidence
-          the team must assemble to reach the correct decision.
+          The chain of information needed for the decision. In the kitchen and living room, everything is available
+          at the start but only matters in combination. In the bedroom, robots must inspect in sequence, since each
+          finding tells the next robot what to read. The hospital extends this to six rooms that robots must
+          navigate and inspect, with limited moves and different access permissions.
         </figcaption>
       </figure>
     </section>
@@ -145,17 +159,23 @@
     <section id="protocol">
       <h2>HUDDLE Protocol</h2>
       <p>
-        HUDDLE structures the team's discussion into five stages: robots first pool what they see and know, then
-        process it into a decision, and any robot can still stop the team at the end.
+        In Open Deliberation, robots talk over multiple rounds with no imposed communication strategy. Analyzing their
+        traces shows two kinds of failure: <b>pooling</b>, where required information is never obtained, never shared,
+        or shared too late, and <b>processing</b>, where shared information is ignored, contested and lost, or combined
+        through wrong reasoning. HUDDLE structures the discussion around these two functions, drawing on how human
+        teams in safety-critical domains communicate. It is task-agnostic: the robots infer the task conditions and
+        who should gather what.
       </p>
       <ul class="stages">
         <li><span class="stage-group pooling">Pooling</span><b>1 Grounding</b> clarify ambiguities.
-          <b>2 Share</b> post private facts and observations.</li>
-        <li><span class="stage-group processing">Processing</span><b>3 Assess</b> mark which factors are known
-          and which are not. <b>4 Discuss</b> resolve the unknowns, act if needed (a robot announces a planned
-          move, teammates review it, then it acts and shares what it sees), and revote.</li>
-        <li><span class="stage-group safeguard">Safeguard</span><b>5 Challenge</b> a single HOLD may stop the
-          team.</li>
+          <b>2 Share</b> post local context first, then the
+          observations relevant to it. No votes yet.</li>
+        <li><span class="stage-group processing">Processing</span><b>3 Assess</b> mark each task condition as
+          satisfied, failed or unknown from reported evidence, and plan how to resolve the unknowns. <b>4 Discuss</b>
+          resolve the unknowns, act if needed (a robot announces a planned action, teammates review it, then it acts
+          and shares what it sees), and revote.</li>
+        <li><span class="stage-group safeguard">Safeguard</span><b>5 Challenge</b> optional: a HOLD minority
+          that persists after a final challenge stops the team.</li>
       </ul>
       <figure class="figure">
         <a href="static/images/huddle_protocol.png" target="_blank" rel="noopener">
@@ -167,33 +187,45 @@
     <!-- 04 Results -->
     <section id="results">
       <h2>Results</h2>
-      <h3>HUDDLE improves accuracy across models and environments</h3>
+      <h3>HUDDLE improves accuracy in every environment</h3>
       <p>
-        Accuracy of seven models under open deliberation (grey) and with HUDDLE (orange; the hollow circle is HUDDLE
-        without the Safeguard stage). HUDDLE improves accuracy by up to 42 percentage points. On the hospital, an
-        environment never used while designing HUDDLE, it improves Gemini 4 Argon by 17 points and GPT-6 Astra by 8.
+        Accuracy of seven models under Open Deliberation (grey) and with HUDDLE + Safeguard (orange; the hollow
+        circle is HUDDLE without the Safeguard stage). HUDDLE improves accuracy by up to 18 percentage points in the
+        kitchen, 38 in the living room, 42 in the bedroom, and 17 in the hospital, which was held out from the design
+        of the protocol. There it also improves the two frontier models, Gemini 4 Argon by 17 points and GPT-6 Astra
+        by 8.
       </p>
       <figure class="figure">
         <a href="static/images/results_accuracy.png" target="_blank" rel="noopener">
-          <img src="static/images/results_accuracy.png" alt="Accuracy per model and environment under open deliberation and with HUDDLE (plus Safeguard), with the change in percentage points for each model" loading="lazy">
+          <img src="static/images/results_accuracy.png" alt="Accuracy per model and environment under Open Deliberation, HUDDLE and HUDDLE + Safeguard, with the change in percentage points for each model" loading="lazy">
         </a>
         <figcaption>
-          Each row is one model; labels give the change in accuracy in percentage points. The dashed line marks
-          chance (0.5).
+          Labels give the change in accuracy in percentage points (&plusmn; standard error). In the hospital, GPT-6
+          Astra and Gemini 4 Argon are evaluated on the hard setting and the other models on the easy setting.
         </figcaption>
       </figure>
 
-      <h3>Why: robots stop keeping facts to themselves</h3>
+      <h3>The gains come from the failures HUDDLE targets</h3>
       <p>
-        In three of the four environments, the most common failures in open deliberation are pooling failures:
-        evidence that is never obtained, never shared, or shared too late. HUDDLE cuts them sharply.
+        Pooling and processing failures largely fall under HUDDLE: <i>never shared</i> drops from 0.62 to 0.05 in the
+        kitchen and from 0.89 to 0.34 in the hospital, and in the bedroom <i>never obtained</i> drops from 0.88 to
+        0.37.
+      </p>
+      <p>
+        The one failure that rises is <i>ignored</i> in the hospital, from 0.28 to 0.55. This is a shift in the
+        bottleneck, not a regression. Under Open Deliberation, some required information never reaches the team in
+        89% of runs, so there is little left to ignore. HUDDLE brings much more information into the discussion, and
+        the hospital deliberately contains more decoys, misleading notes and conflicting records than the other
+        environments. With more on the table, the team must separate what matters from this noise, and more of it
+        gets overlooked. In the hospital, HUDDLE moves the main challenge from pooling information to processing it.
       </p>
       <figure class="figure">
         <a href="static/images/results_failures.png" target="_blank" rel="noopener">
-          <img src="static/images/results_failures.png" alt="How often each failure mode occurs under open deliberation and with HUDDLE, per environment, grouped into pooling and processing failures" loading="lazy">
+          <img src="static/images/results_failures.png" alt="Failure rates under Open Deliberation and HUDDLE + Safeguard, per environment, grouped into pooling and processing failures" loading="lazy">
         </a>
         <figcaption>
-          How often each failure mode occurs, open deliberation &rarr; HUDDLE. Green cells fall, red cells rise.
+          How often each failure occurs, Open Deliberation &rarr; HUDDLE + Safeguard, averaged over all models except
+          GPT-6 Astra and Gemini 4 Argon. Green cells fall, red cells rise.
         </figcaption>
       </figure>
     </section>
@@ -204,8 +236,8 @@
       <div class="bibtex">
         <button class="copy" id="copy-bibtex" aria-label="Copy BibTeX">Copy</button>
 <pre id="bibtex-text"><code>@article{teymoorianfard2026huddle,
-  title   = {Visual Grounding and Deliberation Help Multi-Robot Teams
-             Make High-Stakes Decisions},
+  title   = {Grounded Deliberations Help Multi-Robot Teams
+             Collaborate on High-Stakes Tasks},
   author  = {Teymoorianfard, Mohammadreza and Mahmud, Saaduddin and
              Monteuuis, Jean-Philippe and Petit, Jonathan and
              Zilberstein, Shlomo and Houmansadr, Amir and Bagdasarian, Eugene},
@@ -218,9 +250,13 @@
     <!-- 06 Contact -->
     <section id="contact">
       <h2>Contact</h2>
-      <p>Questions, comments or ideas? Email Mohammadreza Teymoorianfard.</p>
-      <a class="btn" href="mailto:mteymoorianf@umass.edu">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>mteymoorianf@umass.edu</a>
+      <p>Questions, comments or ideas? Email Mohammadreza Teymoorianfard or Eugene Bagdasarian.</p>
+      <div class="contact-links">
+        <a class="btn" href="mailto:mteymoorianf@umass.edu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>mteymoorianf@umass.edu</a>
+        <a class="btn" href="mailto:eugene@umass.edu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>eugene@umass.edu</a>
+      </div>
     </section>
 
     <footer class="footer">

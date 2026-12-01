@@ -294,6 +294,9 @@ h2 + h3 { margin-top: 4px; }
 .chip.hold { background: var(--hold); }
 .chip.proceed { background: var(--proceed); }
 
+/* ---------------- contact ---------------- */
+.contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+
 /* ---------------- citation ---------------- */
 .bibtex { position: relative; }
 .bibtex pre {
