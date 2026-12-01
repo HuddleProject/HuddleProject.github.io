@@ -2,7 +2,7 @@
 
 Static site (no build step) for *Grounded Deliberations Help Multi-Robot Teams Collaborate on High-Stakes Tasks*.
 
-- `index.html`: the page. TODO markers: arXiv link and the BibTeX arXiv number.
+- `index.html`: the page. arXiv: https://arxiv.org/pdf/2611.39127 (button and BibTeX).
 - `static/css/style.css`, `static/js/main.js`: dark theme by default, light/dark toggle, sticky section sidebar.
 - `static/videos/kitchen_demo.mp4` (main teaser) and `static/videos/hospital_demo.mp4`: the demo videos, stacked in the hero.
   The kitchen video is built in Main_Code/rebuttal/demo_video/kitchen/ (render_kitchen_demo.py + compose_kitchen.py).
