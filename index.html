@@ -7,7 +7,7 @@
   <meta name="description" content="Teams of VLM-powered robots must combine what each one sees and knows to make a single safety-critical HOLD / PROCEED decision. HUDDLE, a structured deliberation protocol, helps them get it right.">
   <meta property="og:title" content="Grounded Deliberations Help Multi-Robot Teams Collaborate on High-Stakes Tasks">
   <meta property="og:description" content="A benchmark of four multi-robot environments and HUDDLE, a structured deliberation protocol for VLM-powered robot teams.">
-  <meta property="og:image" content="https://huddleproject.github.io/static/images/video_poster.jpg">
+  <meta property="og:image" content="https://huddleproject.github.io/static/images/kitchen_poster.jpg">
   <meta property="og:url" content="https://huddleproject.github.io/">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://huddleproject.github.io/">
@@ -82,17 +82,20 @@
       </a>
 
       <figure class="video-card">
-        <video id="demo" controls muted playsinline preload="metadata" poster="static/images/video_poster.jpg">
-          <source src="static/videos/hospital_demo.mp4" type="video/mp4">
-          Your browser cannot play this video. <a href="static/videos/hospital_demo.mp4">Download the MP4.</a>
+        <p class="video-label">Kitchen: should the robots serve the sandwich?</p>
+        <video id="demo-kitchen" controls muted playsinline preload="metadata" poster="static/images/kitchen_poster.jpg">
+          <source src="static/videos/kitchen_demo.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="static/videos/kitchen_demo.mp4">Download the MP4.</a>
         </video>
         <figcaption>
-          <strong>What a wrong team decision costs.</strong> Three robots clear a patient for an MRI scan, and the
-          oxygen cylinder on the trolley turns out to be steel. The video then rewinds through the team's real
-          discussion: their votes, messages and camera images come from one Open Deliberation run; the accident itself is
-          an illustrative animation in Isaac Sim.
+          <strong>What a wrong team decision costs, and how HUDDLE prevents it.</strong> Three robots make Bob a
+          sandwich. Robot 1 knows that fruits with black dots are spoiled, but only Robot 3 can see the tomato. Under
+          Open Deliberation, Robot 1 never shares its rule and the team serves the sandwich. With HUDDLE, the rule is
+          shared first, Robot 3 checks its tomato, and the team holds. The votes, messages and camera images come from
+          real runs; the meal and the collapse are an illustrative animation in Isaac Sim.
         </figcaption>
       </figure>
+
     </section>
 
     <!-- 01 Abstract -->
@@ -151,6 +154,20 @@
           at the start but only matters in combination. In the bedroom, robots must inspect in sequence, since each
           finding tells the next robot what to read. The hospital extends this to six rooms that robots must
           navigate and inspect, with limited moves and different access permissions.
+        </figcaption>
+      </figure>
+
+      <figure class="video-card">
+        <p class="video-label">Hospital demo: should the robots clear a patient for an MRI scan?</p>
+        <video id="demo-hospital" controls muted playsinline preload="metadata" poster="static/images/video_poster.jpg">
+          <source src="static/videos/hospital_demo.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="static/videos/hospital_demo.mp4">Download the MP4.</a>
+        </video>
+        <figcaption>
+          <strong>A harder case: six rooms to navigate and inspect.</strong> Three robots clear a patient for an MRI
+          scan, and the oxygen cylinder on the trolley turns out to be steel. The video then rewinds through the team's
+          real discussion: their votes, messages and camera images come from one Open Deliberation run; the accident
+          itself is an illustrative animation in Isaac Sim.
         </figcaption>
       </figure>
     </section>

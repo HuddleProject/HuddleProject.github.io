@@ -213,6 +213,8 @@ sup { font-size: 0.68em; margin-left: 1px; }
 
 /* ---------------- video and figures ---------------- */
 .video-card { margin: 0; }
+#environments .video-card { margin-top: 40px; }
+.video-label { margin: 0 0 10px; color: var(--heading); font-size: 17px; font-weight: 600; }
 .video-card video {
   display: block;
   width: 100%;
